@@ -39,17 +39,32 @@ const App = () => {
 
     setUserData(oldUser);
 
+    localStorage.setItem("Soham", JSON.stringify(oldUser));
+
+ 
+
+  
+   
+  
+
     setName("");
     setEmail("");
     setPosition("");
     settel("");
+
   };
 
-  useEffect(() => {
-    if (userData) {
-      console.log(userData);
-    }
-  }, [userData]);
+  
+ let local =  JSON.parse(localStorage.getItem("Soham"));
+ console.log(local);
+
+  
+
+  // useEffect(() => {
+  //   if (userData) {
+  //     // console.log(userData);
+  //   }
+  // }, [userData]);
 
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
@@ -116,3 +131,4 @@ const App = () => {
 };
 
 export default App;
+
