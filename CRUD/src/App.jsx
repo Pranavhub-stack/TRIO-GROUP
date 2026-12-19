@@ -1,14 +1,15 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 
 const App = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [position, setPosition] = useState("");
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
       <form
         onSubmit={(e) => {
           e.preventDefault(); // to prevent reload .....
-          console.log(name,email);
+          console.log(name,email,position);
         }}
         className="w-full max-w-md bg-black p-8 rounded-2xl shadow-2xl space-y-5"
       >
@@ -44,6 +45,11 @@ const App = () => {
         />
 
         <input
+          onChange={(e)=>{
+            console.log(e.target.value)
+            setPosition(e.target.value)
+          }}
+          value={position}
           type="text"
           placeholder="Enter your Position"
           className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
