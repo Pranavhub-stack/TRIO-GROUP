@@ -3,13 +3,21 @@ import React, { use, useState } from "react";
 const App = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+<<<<<<< HEAD
   const [position, setPosition] = useState("");
+=======
+  const [tel, settel] = useState("");
+>>>>>>> 159f64208d76f4e5b2bf336969aa37007715720d
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
       <form
         onSubmit={(e) => {
           e.preventDefault(); // to prevent reload .....
+<<<<<<< HEAD
           console.log(name,email,position);
+=======
+          console.log(name,email,tel);
+>>>>>>> 159f64208d76f4e5b2bf336969aa37007715720d
         }}
         className="w-full max-w-md bg-black p-8 rounded-2xl shadow-2xl space-y-5"
       >
@@ -38,7 +46,10 @@ const App = () => {
           className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
         />
 
-        <input
+        <input onChange={(e)=>{
+         // console.log(e.target.value)
+          settel(e.target.value)
+        }}
           type="tel"
           placeholder="Enter your number"
           className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
