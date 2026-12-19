@@ -1,24 +1,60 @@
-import React, { use, useState } from "react";
+// let num = "Swarup";
+// let num2 = "Pranav";
+// let num3 = "Snehal";
+// let sum = [
+//   {
+//     abc: num,
+//     cda: num2,
+//     dfa: num3,
+//   },
+// ]
+
+// localStorage.setItem("userName", JSON.stringify(sum));
+
+// console.log(JSON.parse(localStorage.getItem("userName")));
+
+import React, { useEffect, useState } from "react";
 
 const App = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [position, setPosition] = useState("");
   const [tel, settel] = useState("");
+
+  const [userData, setUserData] = useState([]);
+
+  const submitHandler = (e) => {
+    e.preventDefault(); // to prevent reload .....
+    // console.log(name,email,position);
+    console.log(name, email, tel, position);
+
+    const oldUser = [...userData]; // [{},{}]
+
+    oldUser.push({
+      name,
+      email,
+      tel,
+      position,
+    }); // [{},{},{}]
+
+    setUserData(oldUser);
+
+    setName("");
+    setEmail("");
+    setPosition("");
+    settel("");
+  };
+
+  useEffect(() => {
+    if (userData) {
+      console.log(userData);
+    }
+  }, [userData]);
+
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
       <form
-        onSubmit={(e) => {
-          e.preventDefault(); // to prevent reload .....
-          // console.log(name,email,position);
-          console.log(name,email,tel,position);
-
-          setName('');
-          setEmail('');
-          setPosition('');
-          settel('');
-
-        }}
+        onSubmit={submitHandler}
         className="w-full max-w-md bg-black p-8 rounded-2xl shadow-2xl space-y-5"
       >
         <h2 className="text-3xl font-bold text-white text-center mb-6">
@@ -36,30 +72,31 @@ const App = () => {
           className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
         />
 
-        <input 
-        onChange={(e)=>{
-          setEmail(e.target.value)
-        }}
+        <input
+          onChange={(e) => {
+            setEmail(e.target.value);
+          }}
           type="email"
           value={email}
           placeholder="Enter your email"
           className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
         />
 
-        <input onChange={(e)=>{
-         // console.log(e.target.value)
-          settel(e.target.value)
-        }}
-        value={tel}
+        <input
+          onChange={(e) => {
+            // console.log(e.target.value)
+            settel(e.target.value);
+          }}
+          value={tel}
           type="tel"
           placeholder="Enter your number"
           className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
         />
 
         <input
-          onChange={(e)=>{
+          onChange={(e) => {
             // console.log(e.target.value)
-            setPosition(e.target.value)
+            setPosition(e.target.value);
           }}
           value={position}
           type="text"
