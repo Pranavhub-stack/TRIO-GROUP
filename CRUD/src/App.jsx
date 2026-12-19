@@ -21,47 +21,36 @@ const App = () => {
   const [position, setPosition] = useState("");
   const [tel, settel] = useState("");
 
-<<<<<<< HEAD
+  const [user, setuser] = useState([])
   
-=======
-  const [userData, setUserData] = useState([]);
+  const submitHandler = (e) =>{
 
-  const submitHandler = (e) => {
-    e.preventDefault(); // to prevent reload .....
-    // console.log(name,email,position);
-    console.log(name, email, tel, position);
-
-    const oldUser = [...userData]; // [{},{}]
+    e.preventDefault();
+    const oldUser = [...user];
 
     oldUser.push({
-      name,
-      email,
-      tel,
-      position,
-    }); // [{},{},{}]
+      name,email,tel,position
+    }
+    );
 
-    setUserData(oldUser);
+    console.log(oldUser);
 
-    localStorage.setItem("Soham", JSON.stringify(oldUser));
+    setuser(oldUser);
 
- 
+    localStorage.setItem("Kajal",JSON.stringify(oldUser));
 
+    setEmail('');
+    setName('');
+    setPosition('');
+    settel('');
+    
+  }
+
+  let localData = JSON.parse(localStorage.getItem("Kajal"));
+  console.log(localData);
   
-   
-  
+  // localStorage.clear();
 
-    setName("");
-    setEmail("");
-    setPosition("");
-    settel("");
-
-  };
-
-  
- let local =  JSON.parse(localStorage.getItem("Soham"));
- console.log(local);
-
-  
 
   // useEffect(() => {
   //   if (userData) {
@@ -69,7 +58,6 @@ const App = () => {
   //   }
   // }, [userData]);
 
->>>>>>> 35ff53b2332de41fc665df28b969c39489b52f91
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
       <form
