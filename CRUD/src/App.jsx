@@ -1,44 +1,63 @@
-import React from 'react'
+import React, { useState } from "react";
 
 const App = () => {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
   return (
+    <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
+      <form
+        onSubmit={(e) => {
+          e.preventDefault(); // to prevent reload .....
+          console.log(name,email);
+        }}
+        className="w-full max-w-md bg-black p-8 rounded-2xl shadow-2xl space-y-5"
+      >
+        <h2 className="text-3xl font-bold text-white text-center mb-6">
+          Contact Form
+        </h2>
 
-<div className="min-h-screen w-full bg-gray-100 flex items-center justify-center p-4">
-  <form className="w-full max-w-md bg-black p-8 rounded-2xl shadow-2xl space-y-5">
-    
-    <h2 className="text-3xl font-bold text-white text-center mb-6">
-      Contact Form
-    </h2>
+        <input
+          onChange={(e) => {
+            // console.log(e.target.value);
+            setName(e.target.value);
+          }}
+          value={name}
+          type="text"
+          placeholder="Enter your name"
+          className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+        />
 
-    <input
-      type="text"
-      placeholder="Enter your name"
-      className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-    />
+        <input 
+        onChange={(e)=>{
+          setEmail(e.target.value)
+        }}
+          type="email"
+          value={email}
+          placeholder="Enter your email"
+          className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+        />
 
-    <input
-      type="email"
-      placeholder="Enter your email"
-      className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-    />
+        <input
+          type="tel"
+          placeholder="Enter your number"
+          className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+        />
 
-    <input
-      type="tel"
-      placeholder="Enter your number"
-      className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
-    />
+        <input
+          type="text"
+          placeholder="Enter your Position"
+          className="w-full p-3 rounded-lg bg-gray-800 text-white border border-gray-700 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500"
+        />
 
-    <button
-      type="submit"
-      className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-300"
-    >
-      Submit
-    </button>
+        <button
+          type="submit"
+          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-300"
+        >
+          Submit
+        </button>
+      </form>
+    </div>
+  );
+};
 
-  </form>
-</div>
-
-  )
-}
-
-export default App
+export default App;
