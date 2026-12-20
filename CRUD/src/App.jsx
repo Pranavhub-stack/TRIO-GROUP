@@ -45,11 +45,11 @@ const App = () => {
     settel("");
   };
 
-  useEffect(() => {
-    if (userData) {
-      console.log(userData);
-    }
-  }, [userData]);
+  // useEffect(() => {
+  //   if (userData) {
+  //     console.log(userData);
+  //   }
+  // }, [userData]);
 
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
