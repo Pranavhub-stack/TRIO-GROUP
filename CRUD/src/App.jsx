@@ -21,35 +21,35 @@ const App = () => {
   const [position, setPosition] = useState("");
   const [tel, settel] = useState("");
 
-  const [userData, setUserData] = useState([]);
+  const [user, setuser] = useState(
+    JSON.parse(localStorage.getItem("Kajal")) || [],
+  );
 
   const submitHandler = (e) => {
-    e.preventDefault(); // to prevent reload .....
-    // console.log(name,email,position);
-    console.log(name, email, tel, position);
-
-    const oldUser = [...userData]; // [{},{}]
-
+    e.preventDefault();
+    const oldUser = [...user];
     oldUser.push({
       name,
       email,
       tel,
       position,
-    }); // [{},{},{}]
+    });
 
-    setUserData(oldUser);
+    // console.log(oldUser);
 
-    setName("");
+    setuser(oldUser);
+
+    localStorage.setItem("Kajal", JSON.stringify(oldUser));
+
     setEmail("");
+    setName("");
     setPosition("");
     settel("");
   };
 
   useEffect(() => {
-    if (userData) {
-      console.log(userData);
-    }
-  }, [userData]);
+    console.log("LocalStorage Data:---->", user);
+  }, [user]);
 
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
