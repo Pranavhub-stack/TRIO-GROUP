@@ -21,7 +21,20 @@ const App = () => {
   const [position, setPosition] = useState("");
   const [tel, settel] = useState("");
 
-  const [userData, setUserData] = useState([]);
+  // const [userData, setUserData] = useState([JSON.parse(localStorage.getItem("Soham"))||[]]);
+
+  const [userData, setUserData] = useState(
+  JSON.parse(localStorage.getItem("Soham")) || []
+);
+
+
+const DeleteHandler =(id)=>{
+  const updatedUserData = userData.filter((item) => {
+    return item.id !== id;
+  });
+
+  setUserData(updatedUserData);
+}
 
   const submitHandler = (e) => {
     e.preventDefault(); // to prevent reload .....
@@ -31,6 +44,7 @@ const App = () => {
     const oldUser = [...userData]; // [{},{}]
 
     oldUser.push({
+        
       name,
       email,
       tel,
@@ -41,11 +55,7 @@ const App = () => {
 
     localStorage.setItem("Soham", JSON.stringify(oldUser));
 
- 
 
-  
-   
-  
 
     setName("");
     setEmail("");
@@ -55,8 +65,8 @@ const App = () => {
   };
 
   
- let local =  JSON.parse(localStorage.getItem("Soham"));
- console.log(local);
+//  let local =   
+//  console.log(local);
 
   
 
@@ -120,13 +130,58 @@ const App = () => {
         />
 
         <button
+         
           type="submit"
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-300"
         >
           Submit
         </button>
       </form>
+
+      {/* {userData.map((user, index)=>{
+        return(
+          <div key= {index} >
+            <h2>{user.name}</h2>
+            <p>{user.email}</p>
+            <p>{user.tel}</p>
+            <p>{user.position}</p>
+          </div>
+        )
+      })} */}
+
+
+          
+<div className="flex flex-wrap gap-5">
+
+  {userData.map((user, index) => {
+    return (
+      <div key={index} className="bg-white p-6 rounded-xl shadow-md w-72">
+
+        <h2 className="text-xl font-bold">{user.name}</h2>
+        <p>{user.email}</p>
+        <p>{user.tel}</p>
+        <p>{user.position}</p>
+
+        <div className="flex gap-4 mt-5">
+          <button className="bg-blue-500 text-white px-5 py-3 rounded-xl">
+            Update
+          </button>
+
+          <button
+           onClick={() => DeleteHandler(user.id)}
+           className="bg-red-500 text-white px-5 py-3 rounded-xl">
+            Delete
+          </button>
+        </div>
+
+      </div>
+    );
+  })}
+
+</div>
     </div>
+
+    
   );
 };
 
