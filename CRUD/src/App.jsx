@@ -1,80 +1,62 @@
-// let num = "Swarup";
-// let num2 = "Pranav";
-// let num3 = "Snehal";
-// let sum = [
-//   {
-//     abc: num,
-//     cda: num2,
-//     dfa: num3,
-//   },
-// ]
-
-// localStorage.setItem("userName", JSON.stringify(sum));
-
-// console.log(JSON.parse(localStorage.getItem("userName")));
-
 import React, { useEffect, useState } from "react";
+
+const STORAGE_KEY = "Soham";
 
 const App = () => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [position, setPosition] = useState("");
-  const [tel, settel] = useState("");
-
-  // const [userData, setUserData] = useState([JSON.parse(localStorage.getItem("Soham"))||[]]);
-
-  const [userData, setUserData] = useState(
-  JSON.parse(localStorage.getItem("Soham")) || []
-);
-
-
-const DeleteHandler =(id)=>{
-  const updatedUserData = userData.filter((item) => {
-    return item.id !== id;
+  const [tel, setTel] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [userData, setUserData] = useState(() => {
+    const savedUsers = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    return Array.isArray(savedUsers) ? savedUsers : [];
   });
 
-  setUserData(updatedUserData);
-}
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+  }, [userData]);
 
-  const submitHandler = (e) => {
-    e.preventDefault(); // to prevent reload .....
-    // console.log(name,email,position);
-    console.log(name, email, tel, position);
-
-    const oldUser = [...userData]; // [{},{}]
-
-    oldUser.push({
-        
-      name,
-      email,
-      tel,
-      position,
-    }); // [{},{},{}]
-
-    setUserData(oldUser);
-
-    localStorage.setItem("Soham", JSON.stringify(oldUser));
-
-
-
+  const resetForm = () => {
     setName("");
     setEmail("");
     setPosition("");
-    settel("");
-
+    setTel("");
+    setEditingId(null);
   };
 
-  
-//  let local =   
-//  console.log(local);
+  const submitHandler = (e) => {
+    e.preventDefault();
 
-  
+    if (editingId !== null) {
+      setUserData((users) =>
+        users.map((user) =>
+          user.id === editingId
+            ? { ...user, name, email, tel, position }
+            : user
+        )
+      );
+    } else {
+      setUserData((users) => [
+        ...users,
+        { id: Date.now(), name, email, tel, position },
+      ]);
+    }
 
-  // useEffect(() => {
-  //   if (userData) {
-  //     // console.log(userData);
-  //   }
-  // }, [userData]);
+    resetForm();
+  };
+
+  const deleteHandler = (id) => {
+    setUserData((users) => users.filter((user) => user.id !== id));
+  };
+
+  const updateHandler = (user) => {
+    setEditingId(user.id);
+    setName(user.name);
+    setEmail(user.email);
+    setTel(user.tel);
+    setPosition(user.position);
+  };
 
   return (
     <div className="min-h-screen w-full bg-gray-500 flex items-center justify-center p-4">
@@ -87,10 +69,7 @@ const DeleteHandler =(id)=>{
         </h2>
 
         <input
-          onChange={(e) => {
-            // console.log(e.target.value);
-            setName(e.target.value);
-          }}
+          onChange={(e) => setName(e.target.value)}
           value={name}
           type="text"
           placeholder="Enter your name"
@@ -98,9 +77,7 @@ const DeleteHandler =(id)=>{
         />
 
         <input
-          onChange={(e) => {
-            setEmail(e.target.value);
-          }}
+          onChange={(e) => setEmail(e.target.value)}
           type="email"
           value={email}
           placeholder="Enter your email"
@@ -108,10 +85,7 @@ const DeleteHandler =(id)=>{
         />
 
         <input
-          onChange={(e) => {
-            // console.log(e.target.value)
-            settel(e.target.value);
-          }}
+          onChange={(e) => setTel(e.target.value)}
           value={tel}
           type="tel"
           placeholder="Enter your number"
@@ -119,10 +93,7 @@ const DeleteHandler =(id)=>{
         />
 
         <input
-          onChange={(e) => {
-            // console.log(e.target.value)
-            setPosition(e.target.value);
-          }}
+          onChange={(e) => setPosition(e.target.value)}
           value={position}
           type="text"
           placeholder="Enter your Position"
@@ -130,60 +101,43 @@ const DeleteHandler =(id)=>{
         />
 
         <button
-         
           type="submit"
           className="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition duration-300"
         >
-          Submit
+          {editingId !== null ? "Update" : "Submit"}
         </button>
       </form>
 
-      {/* {userData.map((user, index)=>{
-        return(
-          <div key= {index} >
-            <h2>{user.name}</h2>
+      <div className="flex flex-wrap gap-5 ml-5">
+        {userData.map((user) => (
+          <div key={user.id} className="bg-white p-6 rounded-xl shadow-md w-72">
+            <h2 className="text-xl font-bold">{user.name}</h2>
             <p>{user.email}</p>
             <p>{user.tel}</p>
             <p>{user.position}</p>
+
+            <div className="flex gap-4 mt-5">
+              <button
+                type="button"
+                onClick={() => updateHandler(user)}
+                className="bg-blue-500 text-white px-5 py-3 rounded-xl"
+              >
+                Update
+              </button>
+
+              <button
+                type="button"
+                onClick={() => deleteHandler(user.id)}
+                className="bg-red-500 text-white px-5 py-3 rounded-xl"
+              >
+                Delete
+              </button>
+            </div>
           </div>
-        )
-      })} */}
-
-
-          
-<div className="flex flex-wrap gap-5">
-
-  {userData.map((user, index) => {
-    return (
-      <div key={index} className="bg-white p-6 rounded-xl shadow-md w-72">
-
-        <h2 className="text-xl font-bold">{user.name}</h2>
-        <p>{user.email}</p>
-        <p>{user.tel}</p>
-        <p>{user.position}</p>
-
-        <div className="flex gap-4 mt-5">
-          <button className="bg-blue-500 text-white px-5 py-3 rounded-xl">
-            Update
-          </button>
-
-          <button
-           onClick={() => DeleteHandler(user.id)}
-           className="bg-red-500 text-white px-5 py-3 rounded-xl">
-            Delete
-          </button>
-        </div>
-
+        ))}
       </div>
-    );
-  })}
-
-</div>
     </div>
-
-    
   );
 };
 
 export default App;
-
