@@ -1,43 +1,31 @@
-import "dotenv/config";
-import rl from "readline/promises";
-
-import { ChatGroq } from "@langchain/groq";
-import { stdin, stdout } from "process";
+import "dotenv/config"
+import r from 'readline/promises'
+import {ChatGroq} from '@langchain/groq'
 
 const model = new ChatGroq({
-  model: "openai/gpt-oss-120b",
-  apiKey: process.env.GROQ_API_KEY,
-  // other params...
-});
+  model:"openai/gpt-oss-120b",
+  apiKey:process.env.GROQ_API_KEY,
+})
 
-// const chatAI = async()=>{
-// const response = await model.invoke("indian wether in 20 words")
-// console.log(response.content);
+const readline = r.createInterface({
+  input:process.stdin,
+  output:process.stdout
+})
 
-// }
-// chatAI()
+while (true) {
+  const userInput = await readline.question("What you Want to Know")
 
-const ReadLine = rl.createInterface({
-  input: stdin,
-  output: stdout,
-});
-
-const aiServiceFunction = async (userCHoice) => {
-  while (true) {
-    const userInput = await ReadLine.question(userCHoice);
-
-    const response = await model.stream([
-      {
-        role: "user",
-        content: userInput,
-      },
-    ]);
-
-    for await (let chunks of response) {
-      process.stdout.write(chunks.content);
+  const response = await model.stream([
+    {
+      role:"human",
+      content:userInput
     }
-    process.stdout.write("\n");
-  }
-};
+  ])
 
-aiServiceFunction("How can i help You Today:---->");
+  for await (let chunk of response) {
+      process.stdout.write(chunk.content)
+  }
+
+  process.stdout.write("\n")
+}
+
