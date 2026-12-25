@@ -9,6 +9,16 @@ const llm = new ChatGroq({
   // other params...
 });
 
+// const directAnswer = async()=>{
+//   const aiMsg = await llm.invoke("descried about india in 100 words");
+
+//   console.log("ai response:->",aiMsg.content);
+// }
+
+// directAnswer()
+
+
+
 // const testAi = async () => {
 //   const stream = await llm.stream("What would happen if every human on Earth could suddenly read each other's minds? Explain the consequences in an interesting way.");
 //   for await (const chunk of stream) {
@@ -21,19 +31,19 @@ const llm = new ChatGroq({
 
 // console.log(aiMsg.content);
 
-const readLine = rl.createInterface({
-  input: stdin,
-  output: stdout,
-});
+// const readLine = rl.createInterface({
+//   input: stdin,
+//   output: stdout,
+// });
 
 // console.log("Response :---->", response);
 
 // readLine.close();
 
-while (true) {
-  const userInput = await readLine.question("Enter Your Question");
-  const aiMsg = await llm.invoke(userInput);
+// while (true) {
+//   const userInput = await readLine.question("Enter Your Question");
+//   const aiMsg = await llm.invoke(userInput);
 
-    console.log(aiMsg.content);
+//     console.log(aiMsg.content);
     
-}
+// }
